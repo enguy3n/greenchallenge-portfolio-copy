@@ -1,0 +1,118 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class = "content">
+  <!-- TIP BOX ------------------------------------------- -->
+  <div id = "tip-box">
+    <div class = "box">
+        <strong>Tip: </strong><%= tip %>
+        <span class = "dark-link" id = "tip-dismissal">Dismiss</span>
+    </div>
+  </div>
+  <br>
+
+  <!-- WELCOME ------------------------------------------- -->
+  <h1>Welcome to GreenChallenge, <strong><%= user %></strong></h1>
+  <p>
+    Welcome to GreenChallenge!  Game-ify and track your carbon emissions
+    by entering tasks you do in your day-to-day life and checking their emissions.  
+    <a href = "/about">What is GreenChallenge?</a>
+  </p>
+  <br>
+
+  <!-- YOUR STATS ------------------------------------------- -->
+  <h3>Your Stats</h3>
+  <div class = "stat-container">
+
+    <!-- total user -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title"><%= entriesTotal %></h5>
+        <h6 class="card-subtitle mb-2 text-muted">Contributions</h6>
+        <p class="card-text">Your total log entries</p>
+      </div>
+    </div>
+
+    <!-- total emissions  -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <% let displayedEmissions = emissionsTotal ? emissionsTotal : 0;  %>
+        <h5 class="card-title"><%= displayedEmissions %> kg</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Emissions</h6>
+        <p class="card-text">Your logged carbon emissions</p>
+      </div>
+    </div>
+
+    <!-- carbon score -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title"><%= carbonScore %></h5>
+        <h6 class="card-subtitle mb-2 text-muted">Carbon score</h6>
+        <p class="card-text">Your site score</p>
+      </div>
+    </div>
+
+    <!-- rank -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title">#<%= userRank %></h5>
+        <h6 class="card-subtitle mb-2 text-muted">Rank</h6>
+        <p class="card-text">Your rank across all users</p>
+      </div>
+    </div>
+  </div>
+  <br><br>
+
+  <!-- GLOBAL STATS ------------------------------------------- -->
+  <h3>Global Stats</h3>
+  <div class = "stat-container">
+    <!-- total log entries -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title"><%= entriesGlobal %></h5>
+        <h6 class="card-subtitle mb-2 text-muted">Contributions</h6>
+        <p class="card-text">Total log entries across all users</p>
+      </div>
+    </div>
+
+    <!-- emissions for all users -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title"><%= emissionsGlobal %> kg</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Emissions</h6>
+        <p class="card-text">Total emissions across all users</p>
+      </div>
+    </div>
+
+    <!-- average carbon score -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title"><%= avgCarbonscoreGlobal %></h5>
+        <h6 class="card-subtitle mb-2 text-muted">Carbon score</h6>
+        <p class="card-text">Average carbon score across users</p>
+      </div>
+    </div>
+
+    <!-- total users -->
+    <div class="card" style="width: 18rem;">
+      <div class="card-body">
+        <h5 class="card-title"><%= popGlobal %></h5>
+        <h6 class="card-subtitle mb-2 text-muted">Users</h6>
+        <p class="card-text">Number of active accounts</p>
+      </div>
+    </div>
+  </div>
+
+  <a class = "dark-link" id = "more-stats-link" href = "/my-stats">View more stats >></a>
+</main>
+
+<script>
+  let tipToggle = document.querySelector("#tip-dismissal");
+  let tipBox = document.querySelector("#tip-box");
+
+  tipToggle.addEventListener('click', function(){
+    tipBox.style.display = 'none';
+  });
+</script>
+
+<%- include('../partials/footer') %>

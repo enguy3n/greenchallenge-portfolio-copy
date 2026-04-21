@@ -1,0 +1,171 @@
+<%- include ('../partials/header') %> 
+<%- include ('../partials/navbar') %>
+<script defer src = "../js/log.js"></script>
+<main class = "content">
+    <%- include ('../partials/message') %>
+    <h1>Post Entry</h1>
+    <div class="box" id = "log-type-box">
+        <label for="input_mode">Entry Type: </label>
+
+        <select id="input_mode" name="input_mode" onchange="showMode()">
+            <option value="" selected disabled>Select</option>
+            <option value="travel">Travel</option>
+            <option value="household">Household</option>
+            <option value="food">Food</option>
+        </select>
+    </div>
+    <div id = "log-disclaimer"><em>Note: You can only submit one type of entry at once.</em></div>
+    <br>
+    <div id = "log-wrapper">
+        <!-- display submission box (left) -------------------- -->
+        <div>
+            <div id = "starter-prompt">
+                <% if(travelEmissions == null && householdEmissions == null && foodEmissions == null){ %>
+                    <p>Please select an entry type.</p>
+                <% }else{ %>
+                    <p>Entry successfully added!</p>
+                <% } %>
+            </div>
+            <div id="outer-box" class = "box" style="display: none;">
+
+            <!-- Travel Input -->
+            <form id="travel" class="hidden log-form" action="/travel_log" method="POST">
+                <h3>Travel Log</h3>
+                <hr>
+                <div class = "log-input-container">
+                    <label for="travel_mode">Travel Mode:</label>
+                    <select id="travel_mode" name="travel_mode" onchange="togglePassengers()" required>
+                        <option value="" selected disabled>Select</option>
+                        <option value="car">Car</option>
+                        <option value="bus">Bus</option>
+                        <option value="train">Train</option>
+                        <option value="airplane">Airplane</option>
+                        <option value="walking">Walking</option>
+                        <option value="biking">Biking</option>
+                    </select>  
+    
+                    <label for="passengers" class = "hidden" id = "passengers-label">Passengers</label>
+                    <input type="text" id="passengers" name="passengers" class = "hidden" pattern = "[0-9]+">
+                
+                    <label for="distance">Distance Traveled (mi): </label>
+                    <input type="text" id="distance" name="distance" required pattern = "[0-9]+"> 
+                
+                    <label for="travel_date">Date:</label>
+                    <input type="date" id="travel_date" name="travel_date" required>
+                </div>
+                <br>
+                <div id = "log-button-position">
+                    <div></div>
+                    <button type="submit" class = "btn btn-outline-primary log-submit">Submit</button>
+                </div>
+            </form>
+
+            <!-- Household Input -->
+            <form id="household" class="hidden" action="/household_log" method="POST">
+                <h3>Household Log</h3>
+                <hr>
+                <div>
+                    <h5 style="color: #a4cb03">Electricity</h5>
+                    <div class = "log-input-container">
+                        <label for="light">Household Light Usage (hr):</label>
+                        <input type="text" id="light" name="light" required pattern = "[0-9]+"> 
+
+                        <label for="heat">Household Heat Usage(hr):</label>
+                        <input type="text" id="heat" name="heat" required pattern = "[0-9]+"> 
+                    
+                        <label for="phone">Phone Usage(hr):</label>
+                        <input type="text" id="phone" name="phone" required pattern = "[0-9]+"> 
+                    </div>
+                </div>
+
+                <br>
+                <div>
+                    <h5 style="color: #a4cb03">Water Usage</h5>
+                    <div class = "log-input-container">
+                        <label for="shower">Time Spent Showering(min):</label>
+                        <input type="text" id="shower" name="shower" required pattern = "[0-9]+"> 
+                    
+                        <label for="toilet">Number of Toilet Flushes:</label>
+                        <input type="text" id="toilet" name="toilet" required pattern = "[0-9]+"> 
+                    </div>
+                </div>
+
+                <br>
+                <h5>Other Information</h5>
+                <div class = "log-input-container">
+                    <label for="household_date">Date:</label>
+                    <input type="date" id="household_date" name="household_date" required>
+                </div>
+                <br>
+
+                <div id = "log-button-position">
+                    <div></div>
+                    <button type="submit" class = "btn btn-outline-primary log-submit">Submit</button>
+                </div>
+            </form>
+
+            <!-- Food Input -->
+            <form id="food" class="hidden" action="/food_log" method="POST">
+                <h3>Food Log</h3>
+                <hr>
+                <div class = "log-input-container">
+                    <label for="beef">Money Spent on Beef($):</label>
+                    <input type="text" id="beef" name="beef" required pattern = "([0-9]+)|([0-9]+\.[0-9]{2})"> 
+
+                    <label for="dairy">Money Spent on Dairy($):</label>
+                    <input type="text" id="dair" name="dairy" required pattern = "([0-9]+)|([0-9]+\.[0-9]{2})"> 
+
+                    <label for="fruits">Money Spent on Greens($):</label>
+                    <input type="text" id="fruits" name="fruits" required pattern = "([0-9]+)|([0-9]+\.[0-9]{2})"> 
+                </div>
+                <!-- ^\d+(\.\d{1,2})?$ -->
+                <br>
+                <div class = "log-input-container">
+                    <label for="food_date">Date</label>
+                    <input type="date" id="food_date" name="food_date" required>
+                </div>
+                <br>
+                
+                <div id = "log-button-position">
+                    <div></div>
+                    <button type="submit" class = "btn btn-outline-primary log-submit">Submit</button>
+                </div>
+            </form>
+
+        <!-- Printing results -------------------- -->
+        </div>
+        </div>
+
+        <!-- display results box (right) -------------------- -->
+        <div id = "log-results-wrapper" class = "box">
+            <h3>Results:</h3>
+            <hr>
+            <% if(travelEmissions == null && householdEmissions == null && foodEmissions == null){ %>
+                <em>Results will appear here on submission.</em>
+            <% }else{ %>
+                <div style="<% if (travelEmissions == null) { %> display: none;<% } %>">
+                    <div>
+                        <h5>Travel Entry</h5> 
+                        <span class = "log-result"><strong>CO<sub>2</sub>:</strong> <%= travelEmissions != null ? travelEmissions.co2e.toFixed(3) + " "  + travelEmissions.units : "none" %></span>
+                    </div>
+                </div>
+
+                <div style="<% if (householdEmissions == null) { %> display: none;<% } %>">
+                    <div>
+                        <h5>Household Entry</h5> 
+                        <span class = "log-result"><strong>CO<sub>2</sub>:</strong> <%= householdEmissions != null ? householdEmissions.toFixed(3) + " kg" : "none" %></span>
+                    </div>
+                </div>
+
+                <div style="<% if (foodEmissions == null) { %> display: none;<% } %>">
+                    <div>
+                        <h5>Food Entry</h5> 
+                        <span class = "log-result"><strong>CO<sub>2</sub>:</strong> <%= foodEmissions != null ? foodEmissions.toFixed(3) + " kg" : "none" %></span>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+</main>
+<%- include ('../partials/footer') %>
